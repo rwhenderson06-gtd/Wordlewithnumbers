@@ -5,7 +5,7 @@ green_hl = "\033[42m"
 yellow_hl = "\033[43m"
 g_list = []
 
-
+#change ?
 def main():
     # target number
     target: int = r.randint(10000, 99999)
