@@ -1,4 +1,5 @@
 import random as r
+import sys
 
 reset_format = "\033[0m"
 green_hl = "\033[42m"
@@ -37,22 +38,18 @@ def main():
         guess: str = input()
     if guess == target:
         print(f'\033[42m{guess}\033[0m')
-        print('Well done! Play again?')
 
     #new game
-    user_input = input("Do you want to run main again? (y/n): ")
-    if user_input.lower() == 'y':
-        main()  # Re-call main
-    elif user_input.lower() == 'n':
-        print('Thank you for playing!')
-    else:
-        while True:
-            new_input = input('Please respond with "y or "n": ')
-            if new_input.lower() == 'y':
-                main()
-            elif new_input.lower() == 'n':
-                print('Thank you for playing!')
-                break
+    user_input = input("Well Done! Do you want to play again? (y/n): ")
+    while True:
+        if user_input.lower() == 'y':
+            main()  # Re-call main
+        elif user_input.lower() == 'n':
+            print('Thank you for playing!')
+            sys.exit()
+        else:
+            user_input = input('Please respond with "y or "n": ')
+            continue
 
 if __name__ == "__main__":
     main()
